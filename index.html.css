@@ -1,0 +1,511 @@
+/* Luxury Flight Entrance Intro Styles */
+body.tn-intro-active {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+#tn-flight-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 54%, rgba(223, 183, 127, 0.14) 0%, rgba(223, 183, 127, 0.04) 40%, transparent 72%),
+    radial-gradient(ellipse 100% 80% at 15% 15%, rgba(67, 91, 107, 0.28) 0%, transparent 60%),
+    linear-gradient(155deg, #090F13 0%, #101B21 48%, #0A1115 100%);
+  color: #FAF6EF;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: clip-path, opacity;
+}
+
+/* Champagne horizon edge visible as the curtain lifts */
+#tn-flight-intro::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(226, 199, 156, 0.3) 20%, #E6C99B 50%, rgba(226, 199, 156, 0.3) 80%, transparent 100%);
+  box-shadow: 0 0 24px rgba(226, 199, 156, 0.65);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+#tn-flight-intro.is-leaving {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+#tn-flight-intro.is-leaving::after {
+  opacity: 1;
+}
+
+#tn-flight-intro.is-hidden {
+  display: none !important;
+}
+
+/* Subtle drifting atmosphere & starfield */
+.tn-intro-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 24%, rgba(250, 246, 239, 0.55) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 72%, rgba(226, 199, 156, 0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 18%, rgba(250, 246, 239, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 66% 22%, rgba(226, 199, 156, 0.5) 50%, transparent 100%),
+    radial-gradient(1.6px 1.6px at 82% 31%, rgba(250, 246, 239, 0.5) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 74% 78%, rgba(226, 199, 156, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 62%, rgba(250, 246, 239, 0.45) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 9% 66%, rgba(250, 246, 239, 0.35) 50%, transparent 100%);
+  animation: tnIntroStarsFade 3.4s ease-in-out forwards;
+}
+
+@keyframes tnIntroStarsFade {
+  0% { opacity: 0; transform: scale(1.03); }
+  30% { opacity: 1; }
+  100% { opacity: 0.75; transform: scale(1); }
+}
+
+/* Fine curved latitude / great-circle flight path SVG */
+.tn-intro-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.tn-intro-arc-bg {
+  fill: none;
+  stroke: rgba(226, 199, 156, 0.11);
+  stroke-width: 1;
+}
+
+.tn-intro-arc-draw {
+  fill: none;
+  stroke: url(#tnIntroArcGrad);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: tnDrawFlightArc 2.35s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+@keyframes tnDrawFlightArc {
+  0% { stroke-dashoffset: 1800; opacity: 0.25; }
+  18% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.85; }
+}
+
+/* Sweeping champagne-gold aeroplane with luminous contrail */
+.tn-intro-jet-track {
+  position: absolute;
+  top: 50%;
+  left: -30%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform, opacity;
+  animation: tnIntroFlyJet 2.55s cubic-bezier(0.32, 0.08, 0.2, 1) 0.08s forwards;
+}
+
+.tn-intro-contrail {
+  width: clamp(160px, 28vw, 380px);
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 199, 156, 0.12) 25%,
+    rgba(226, 199, 156, 0.58) 68%,
+    rgba(255, 250, 240, 0.96) 100%
+  );
+  box-shadow: 0 0 14px 2px rgba(226, 199, 156, 0.38);
+  transform-origin: right center;
+  margin-right: -8px;
+}
+
+.tn-intro-jet-svg {
+  width: clamp(30px, 3.6vw, 46px);
+  height: clamp(30px, 3.6vw, 46px);
+  color: #F4E4C7;
+  transform: rotate(90deg);
+  filter:
+    drop-shadow(0 0 14px rgba(226, 199, 156, 0.72))
+    drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+  flex-shrink: 0;
+}
+
+@keyframes tnIntroFlyJet {
+  0% {
+    transform: translate3d(0, 155px, 0) rotate(-13deg) scale(0.78);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(68vw, -22px, 0) rotate(-11deg) scale(1.06);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(145vw, -175px, 0) rotate(-9deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* Corner aviation / editorial coordinates */
+.tn-intro-coord {
+  position: absolute;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 239, 0.42);
+  pointer-events: none;
+  opacity: 0;
+  animation: tnIntroCoordFade 1s ease 0.3s forwards;
+}
+
+.tn-intro-coord--tl { top: clamp(22px, 4vw, 40px); left: clamp(22px, 4vw, 44px); }
+.tn-intro-coord--tr { top: clamp(22px, 4vw, 40px); right: clamp(22px, 4vw, 44px); }
+.tn-intro-coord--bl { bottom: clamp(22px, 4vw, 40px); left: clamp(22px, 4vw, 44px); }
+
+@keyframes tnIntroCoordFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Center brand lockup */
+.tn-intro-brand {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+}
+
+#tn-flight-intro.is-leaving .tn-intro-brand {
+  opacity: 0;
+  transform: translateY(-28px) scale(0.97);
+}
+
+.tn-intro-rule {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 199, 156, 0.8), transparent);
+  animation: tnExpandRule 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.tn-intro-rule--top { margin-bottom: clamp(18px, 2.6vw, 28px); }
+.tn-intro-rule--bottom { margin-top: clamp(18px, 2.6vw, 28px); }
+
+@keyframes tnExpandRule {
+  from { width: 0; opacity: 0; }
+  to { width: clamp(140px, 26vw, 280px); opacity: 1; }
+}
+
+.tn-intro-eyebrow {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.6rem, 1vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(226, 199, 156, 0.88);
+  margin-bottom: clamp(10px, 1.5vw, 16px);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: tnFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+}
+
+.tn-intro-wordmark {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(3.3rem, 9.5vw, 7.2rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 0.98;
+  color: #FAF6EF;
+  position: relative;
+  overflow: hidden;
+  padding: 4px 12px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: tnWordmarkReveal 1.15s cubic-bezier(0.19, 1, 0.22, 1) 0.48s forwards;
+}
+
+.tn-intro-wordmark em {
+  font-style: italic;
+  font-weight: 400;
+  color: #E2C79C;
+}
+
+/* Delicate champagne light sweep across the brand name */
+.tn-intro-wordmark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 248, 232, 0.04) 30%,
+    rgba(255, 248, 232, 0.38) 50%,
+    rgba(255, 248, 232, 0.04) 70%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: tnWordmarkShimmer 1.35s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+@keyframes tnWordmarkReveal {
+  0% { opacity: 0; transform: translateY(28px); letter-spacing: 0.18em; }
+  100% { opacity: 1; transform: translateY(0); letter-spacing: 0.04em; }
+}
+
+@keyframes tnWordmarkShimmer {
+  0% { left: -60%; }
+  100% { left: 130%; }
+}
+
+.tn-intro-tagline {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.66rem, 1.1vw, 0.8rem);
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 239, 0.72);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: tnFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+}
+
+@keyframes tnFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hairline bottom progress track */
+.tn-intro-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(250, 246, 239, 0.08);
+  pointer-events: none;
+}
+
+.tn-intro-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(226, 199, 156, 0.35), #E6C99B, #FAF6EF);
+  animation: tnIntroProgress 2.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tnIntroProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Subtle Skip Intro control */
+.tn-intro-skip {
+  position: absolute;
+  bottom: clamp(20px, 3.8vw, 38px);
+  right: clamp(22px, 4vw, 44px);
+  z-index: 6;
+  padding: 8px 16px;
+  border: 1px solid rgba(226, 199, 156, 0.3);
+  border-radius: 999px;
+  background: rgba(16, 27, 33, 0.45);
+  backdrop-filter: blur(8px);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 239, 0.78);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.tn-intro-skip:hover,
+.tn-intro-skip:focus-visible {
+  border-color: #E6C99B;
+  color: #FFFFFF;
+  background: rgba(226, 199, 156, 0.14);
+  outline: none;
+}
+
+/* Mobile refinements */
+@media (max-width: 640px) {
+  .tn-intro-coord--tr { display: none; }
+  .tn-intro-wordmark { letter-spacing: 0.02em; }
+  .tn-intro-tagline { letter-spacing: 0.2em; }
+  .tn-intro-eyebrow { letter-spacing: 0.24em; }
+  .tn-intro-jet-track { top: 44%; left: -55%; }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #tn-flight-intro {
+    display: none !important;
+  }
+  body.tn-intro-active {
+    overflow: auto !important;
+    height: auto !important;
+  }
+}
+
+/* Scoped Homepage Background Overrides */
+#cinematic-destination {
+  background: var(--bg, #FCFBFA);
+  color: var(--text-primary, #1A2630);
+  border-bottom: 1px solid var(--border, #E2E7EB);
+}
+
+#cinematic-destination .cinematic-dest-badge {
+  background: var(--warm-sand-light, #F9F4EB);
+  color: #8C6A39;
+  border: 1px solid rgba(223, 183, 127, 0.55);
+  backdrop-filter: none;
+}
+
+#cinematic-destination .cinematic-dest-title {
+  color: var(--text-primary, #1A2630);
+  text-shadow: none;
+}
+
+#cinematic-destination .cinematic-dest-desc {
+  color: var(--text-secondary, #5C6B75);
+  text-shadow: none;
+}
+
+#cinematic-destination .cinematic-dest-actions .btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--text-primary, #1A2630);
+  color: var(--text-primary, #1A2630);
+  backdrop-filter: none;
+}
+
+#cinematic-destination .cinematic-dest-actions .btn-ghost:hover {
+  background: var(--text-primary, #1A2630);
+  border-color: var(--text-primary, #1A2630);
+  color: #FFFFFF;
+}
+
+#whytravelnest {
+  position: relative;
+  overflow: hidden;
+  background: #0C1419;
+}
+
+.why-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.why-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 17, 22, 0.78) 0%, rgba(10, 17, 22, 0.70) 50%, rgba(10, 17, 22, 0.84) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#whytravelnest > .container {
+  position: relative;
+  z-index: 2;
+}
+
+#whytravelnest .section-header .badge {
+  background: rgba(223, 183, 127, 0.18);
+  border: 1px solid rgba(223, 183, 127, 0.45);
+  color: #F4E4C7;
+}
+
+#whytravelnest .section-header h2 {
+  color: #FFFFFF;
+}
+
+#whytravelnest .section-header p {
+  color: rgba(250, 246, 239, 0.84);
+}
+
+#whytravelnest .why-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+#whytravelnest .stats-counter-row {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+#newsletter {
+  background: var(--bg, #FCFBFA);
+  color: var(--text-primary, #1A2630);
+  border-top: 1px solid var(--border, #E2E7EB);
+}
+
+#newsletter .badge {
+  background: var(--warm-sand-light, #F9F4EB);
+  color: #8C6A39;
+  border: 1px solid rgba(223, 183, 127, 0.55);
+}
+
+#newsletter h2 {
+  color: var(--text-primary, #1A2630);
+}
+
+#newsletter p {
+  color: var(--text-secondary, #5C6B75);
+}
+
+#newsletter .newsletter-input {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border, #E2E7EB);
+  color: var(--text-primary, #1A2630);
+  backdrop-filter: none;
+}
+
+#newsletter .newsletter-input::placeholder {
+  color: #8E9CA6;
+}
+
+#newsletter .newsletter-input:focus {
+  border-color: var(--primary-blue, #435B6B);
+  background: #FFFFFF;
+}
